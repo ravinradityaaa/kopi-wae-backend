@@ -1,27 +1,30 @@
 const express = require('express');
 const cors = require('cors');
 
-// Import semua rute di sini
+// 1. IMPORT RUTE
 const authRoutes = require('./routes/authRoutes');
-// const adminRoutes = require('./routes/adminRoutes'); // Nanti di-uncomment kalau file-nya sudah ada
-// const userRoutes = require('./routes/userRoutes');   // Nanti di-uncomment kalau file-nya sudah ada
+const adminRoutes = require('./routes/adminRoutes'); 
+const userRoutes = require('./routes/userRoutes');   
 
+// 2. BIKIN MESIN EXPRESS-NYA DULU (Ini yang tadi hilang/salah tempat)
 const app = express();
 const PORT = 5000;
 
+// 3. MIDDLEWARE
 app.use(cors());
 app.use(express.json());
 
-// Daftarkan kelompok rute (Endpoint)
+// 4. DAFTARKAN RUTE (app.use baru boleh dipakai di sini ke bawah)
 app.use('/api/auth', authRoutes);
-// app.use('/api/admin', adminRoutes); // Tempat kamu bekerja nanti
-// app.use('/api/user', userRoutes);   // Tempat temanmu bekerja nanti
+app.use('/api/admin', adminRoutes); 
+app.use('/api/user', userRoutes);   
 
-// Cek apakah server hidup
+// Endpoint Test Dasar
 app.get('/', (req, res) => {
   res.send('Server Kopi Wae API berjalan dengan baik!');
 });
 
+// 5. NYALAKAN SERVER
 app.listen(PORT, () => {
   console.log(`🚀 Server berjalan di http://localhost:${PORT}`);
 });
